@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research code, please cite the repository and the associated manuscript."
+title: "Null-Calibrated Clustering and Local Conformal Referral for Transportable Diabetes Screening Without Laboratory Tests: An Equity Audit Across the USA, Korea and Iraq"
+authors:
+  - family-names: Abbas
+    given-names: Ahmed Khalil
+version: 0.1.0
+date-released: 2026-12-26
+url: "https://github.com/ahmedkhalil-hub/NullCalibrated-Diabetes-Screening"
