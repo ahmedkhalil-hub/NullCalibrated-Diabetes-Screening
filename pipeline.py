@@ -1,4 +1,4 @@
-"""Screening pipeline for undiagnosed T2D (LASI development, NFHS-5 transport). Shared by all later steps."""
+"""Analysis utilities for non-laboratory diabetes screening and cross-country validation across NHANES (USA), KNHANES (South Korea), and Iraq STEPS. Includes phenotype-guided clustering, risk modelling, conformal referral, SVM optimisation, and equity-analysis helpers used by the companion research notebook."""
 import os, numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from sklearn.pipeline import make_pipeline
