@@ -22,16 +22,16 @@ The root `requirements.txt` lists the identified direct dependencies but does no
 
 ## 2. External project module
 
-The notebook imports a separate local module:
+The repository now includes `pipeline.py` at its root. The notebook nevertheless prepends this Google Drive path before importing it:
 
 ```python
 sys.path.insert(0, "/content/drive/MyDrive/ASCE-Diab")
 import pipeline as pl
 ```
 
-It also contains a cell that asks the user to upload a new `pipeline.py` from their computer. The exact `pipeline.py` version used for the final reported results is not currently stored in this repository.
+Because that path is inserted at the front of Python's module search path, a separate Drive copy can take precedence over the repository copy. The notebook also contains a cell that asks the user to upload a new `pipeline.py` from their computer.
 
-**Required action:** add the exact, author-approved `pipeline.py` used for the final analysis, or refactor the notebook so all required functions are included in tracked source files. Record a checksum or commit hash for the dependency version. Do not substitute a different version without re-running and verifying every reported result.
+**Required action:** ensure the exact, author-approved repository version of `pipeline.py` is the one imported during execution. Either copy the current repository file into `/content/drive/MyDrive/ASCE-Diab/pipeline.py` or change the notebook import path to the repository checkout. Record the commit hash for the module and re-run the affected analyses if the module changes. Do not assume the Drive copy and GitHub copy are identical.
 
 ## 3. Expected input data and folders
 
