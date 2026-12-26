@@ -8,11 +8,12 @@ This repository contains the Google Colab research notebook for the study:
 
 ## Repository status
 
-The repository currently contains the research notebook:
+The repository contains the research notebook and its shared analysis module:
 
 - `Null_Calibrated_Clustering.ipynb`
+- `pipeline.py`
 
-The notebook records a multi-stage analysis workflow and selected execution outputs. It was developed in Google Colab and currently expects additional research assets in the author's mounted Google Drive. **The notebook is not yet a self-contained, clean-environment reproduction package.**
+The notebook records a multi-stage analysis workflow and selected execution outputs. The shared module has now been added to this repository. The project still requires external survey data and derived files in the author's mounted Google Drive. **The notebook is not yet a self-contained, clean-environment reproduction package.**
 
 ## Study overview
 
@@ -28,14 +29,16 @@ The title refers to screening without laboratory tests; however, parts of the no
 
 ## Important: external files required
 
-The current notebook references paths under Google Drive, including:
+The notebook references paths under Google Drive, including:
 
 - `/content/drive/MyDrive/PhD_Diabetes_XAI/datasets/`
 - `/content/drive/MyDrive/ASCE-Diab/pipeline.py`
 
-It also reads or writes derived files under `datasets/alt_paper/`, including harmonised cohort files and intermediate outputs. These files are **not included** in this GitHub repository.
+The shared `pipeline.py` module is now included at the repository root. **Important:** the notebook prepends the Google Drive folder `/content/drive/MyDrive/ASCE-Diab` to `sys.path`; Python may therefore load a separate or older Drive copy instead of the GitHub version. When running the notebook, ensure that the repository's current `pipeline.py` is the file in that Drive folder, or update the notebook import path to point directly to the checked-out repository copy.
 
-Before running the full notebook, the researcher must obtain the relevant source datasets under their applicable data-use terms, place them in the expected folder structure, and provide the required `pipeline.py` module. Do not upload restricted, licensed, confidential, or participant-level data to this public repository.
+The notebook also reads or writes derived files under `datasets/alt_paper/`, including harmonised cohort files and intermediate outputs. These files and the original participant-level survey datasets are **not included** in this GitHub repository.
+
+Before running the full notebook, obtain the relevant source datasets under their applicable data-use terms and place them in the expected folder structure. Do not upload restricted, licensed, confidential, or participant-level data to this public repository.
 
 ## Open in Google Colab
 
