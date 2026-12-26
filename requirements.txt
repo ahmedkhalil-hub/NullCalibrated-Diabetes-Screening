@@ -1,0 +1,19 @@
+# Direct Python dependencies identified in the current Colab notebook.
+# Versions were not recorded in the notebook; pin and validate them before
+# claiming a fully reproducible software environment.
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+pyreadstat
+openpyxl
+diptest
+optuna
+pyarrow
+
+# Google Colab-specific modules (google.colab) are supplied by the Colab runtime.
+# The project also imports a separate local module named pipeline.py.
+# That file is not currently present in this repository and must be supplied
+# from the exact research version before the full notebook can run.
