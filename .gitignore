@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data and generated intermediate files
+/data/
+/datasets/
+/outputs/
+/results/private/
+*.xpt
+*.sas7bdat
+*.sas7bcat
+*.dta
+*.sav
+*.parquet
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
