@@ -79,6 +79,13 @@ For a reproducible release, the project should additionally publish or document:
 
 Until these items are added and validated, treat this repository as a **research notebook snapshot**, not a fully reproducible software release.
 
+## Documentation
+
+- [Reproducibility guide](docs/REPRODUCIBILITY.md): required datasets, external dependencies, execution order, and release checklist.
+- [Methods map](docs/METHODS_MAP.md): navigation guide to the analysis components in the notebook.
+- [Dependency list](requirements.txt)
+- [Citation metadata](CITATION.cff)
+
 ## Data availability and ethics
 
 No participant-level data are intentionally distributed in this repository. Users are responsible for obtaining data from the original custodians and complying with their terms, institutional approvals, and applicable privacy requirements. Do not attempt re-identification.
