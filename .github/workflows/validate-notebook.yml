@@ -1,0 +1,44 @@
+name: Validate research notebook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate notebook JSON and structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("Null_Calibrated_Clustering.ipynb")
+          notebook = json.loads(path.read_text(encoding="utf-8"))
+
+          assert notebook.get("nbformat") == 4, "Expected a Jupyter notebook v4"
+          cells = notebook.get("cells")
+          assert isinstance(cells, list) and cells, "Notebook has no cells"
+
+          allowed = {"code", "markdown", "raw"}
+          for index, cell in enumerate(cells):
+              assert cell.get("cell_type") in allowed, f"Invalid cell type at index {index}"
+              assert isinstance(cell.get("source"), (str, list)), f"Invalid source at index {index}"
+
+          print(f"Notebook JSON is valid: {len(cells)} cells")
+          PY
